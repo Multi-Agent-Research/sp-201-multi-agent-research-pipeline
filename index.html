@@ -18,9 +18,9 @@ h1{font-size:clamp(2.1rem,5vw,3.4rem);letter-spacing:-.01em}h2{font-size:1.7rem;
 section{padding:3.2rem 0;border-top:1px solid var(--line)}p{margin:.6rem 0;max-width:62ch}
 header.site{padding:1rem 0}header.site .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap;align-items:center}
 nav a{margin-right:1.1rem;color:var(--ink);text-decoration:none}nav a:hover{text-decoration:underline}
-.hero{display:grid;gap:2.5rem;grid-template-columns:1.1fr .9fr;padding:3rem 1.25rem 3.5rem;align-items:center}
-.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:.4rem;font-weight:650;text-decoration:none;border:2px solid var(--ink)}
-.btn.primary{background:var(--ink);color:var(--paper)}.btn.ghost{color:var(--ink)}.actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.hero{display:grid;gap:2.5rem;grid-template-columns:1.1fr .9fr;padding:2.2rem 1.25rem 3rem;align-items:center}
+.btn{display:inline-block;padding:.65rem 1.1rem;border-radius:.4rem;font-weight:650;text-decoration:none;border:2px solid var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}.btn.ghost{color:var(--ink)}.actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.3rem}
 .sample{background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:1.1rem;font-size:.98rem}
 .sample .q{color:var(--muted);margin:0 0 .8rem;font-size:.92rem}
 .claim{padding:.7rem .8rem;border-left:5px solid var(--ok);background:var(--okbg);margin:.6rem 0;border-radius:0 .3rem .3rem 0}
@@ -32,13 +32,20 @@ ol.flow li:before{content:counter(s);display:inline-grid;place-items:center;widt
 ol.flow p{font-size:.95rem;margin:.3rem 0 0}.note{color:var(--muted);font-size:.95rem}
 .grid{display:grid;gap:1.1rem 2rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
 .grid p{margin:.25rem 0}
+.team-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.member-mini{display:flex;align-items:center;gap:.75rem}
+.avatar{width:3.25rem;height:3.25rem;border-radius:50%;object-fit:cover;border:2px solid var(--line);background:var(--card);flex-shrink:0;display:grid;place-items:center;font-weight:700;font-size:.95rem;color:var(--muted)}
+.member-mini strong{display:block;font-size:.98rem;line-height:1.2}
+.member-mini span{font-size:.82rem;color:var(--muted)}
+.team-card{display:flex;gap:1rem;align-items:flex-start}
+.team-card .avatar{width:4rem;height:4rem}
 dl.fig{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem;margin:1.2rem 0}
 dl.fig div{border-top:3px solid var(--ok);padding-top:.5rem}dl.fig dt{font:700 2rem/1.1 Georgia,serif}dl.fig dd{margin:.2rem 0 0;color:var(--muted);font-size:.95rem}
 pre{background:var(--code);color:var(--codefg);padding:1rem;border-radius:.5rem;overflow:auto;font:.92rem/1.55 ui-monospace,Menlo,Consolas,monospace}
 code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
 ul.plain{padding-left:1.1rem}ul.plain li{margin:.35rem 0}
 footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
-@media (max-width:760px){.hero{grid-template-columns:1fr}}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.team-strip{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -46,17 +53,27 @@ footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);f
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <strong>SP-201</strong>
-<nav aria-label="Main"><a href="#how">How it works</a><a href="#results">Results</a><a href="#run">Run it</a><a href="#team">Team</a><a data-gh="" href="https://github.com/">GitHub</a></nav>
+<nav aria-label="Main">
+  <a href="https://youtu.be/okm9b-BprhM" target="_blank" rel="noopener">Demo Video</a>
+  <a href="SP-201-MultiAgentResearch-FinalReport.pdf" target="_blank" rel="noopener">Final Report (PDF)</a>
+  <a href="#how">How it works</a>
+  <a href="#results">Results</a>
+  <a href="#run">Run it</a>
+  <a href="#team">Team</a>
+  <a data-gh="" href="https://github.com/Multi-Agent-Research/sp-201-multi-agent-research-pipeline">GitHub</a>
+</nav>
 </div></header>
 
 <main id="main">
-<div class="wrap hero">
+<div class="wrap">
+<div class="hero" style="padding-left:0;padding-right:0">
 <div>
 <h1>Research answers you can check, sentence by sentence</h1>
 <p>Ask one complex question. A team of AI agents searches Wikipedia, arXiv and the web, writes a report, and then checks every claim against the source it cites before you see it.</p>
 <div class="actions">
-<a class="btn primary" data-gh="" href="https://github.com/">View the code on GitHub</a>
-<a class="btn ghost" href="#run">Run it yourself</a>
+<a class="btn primary" href="https://youtu.be/okm9b-BprhM" target="_blank" rel="noopener">Watch Demo Video</a>
+<a class="btn ghost" href="SP-201-MultiAgentResearch-FinalReport.pdf" target="_blank" rel="noopener">Final Report (PDF)</a>
+<a class="btn ghost" data-gh="" href="https://github.com/Multi-Agent-Research/sp-201-multi-agent-research-pipeline">GitHub Repo</a>
 </div>
 <p class="note">CS 4850 Senior Project, Section 01, Fall 2026, Kennesaw State University. Advisor: Professor Sharon Perry.</p>
 </div>
@@ -68,17 +85,37 @@ footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);f
 </aside>
 </div>
 
+<div class="team-strip" aria-label="Project team members">
+  <div class="member-mini">
+    <img class="avatar" src="assets/jackson.jpg" alt="Jackson Hainey" onerror="this.outerHTML='<div class=\'avatar\' aria-hidden=\'true\'>JH</div>'">
+    <div><strong>Jackson Hainey</strong><span>Team Leader</span></div>
+  </div>
+  <div class="member-mini">
+    <img class="avatar" src="assets/raul.jpg" alt="Raul Rodriguez" onerror="this.outerHTML='<div class=\'avatar\' aria-hidden=\'true\'>RR</div>'">
+    <div><strong>Raul Rodriguez</strong><span>Developer</span></div>
+  </div>
+  <div class="member-mini">
+    <img class="avatar" src="assets/samit.jpg" alt="Samit Patel" onerror="this.outerHTML='<div class=\'avatar\' aria-hidden=\'true\'>SP</div>'">
+    <div><strong>Samit Patel</strong><span>Developer</span></div>
+  </div>
+  <div class="member-mini">
+    <img class="avatar" src="assets/vansh.jpg" alt="Vansh Patel" onerror="this.outerHTML='<div class=\'avatar\' aria-hidden=\'true\'>VP</div>'">
+    <div><strong>Vansh Patel</strong><span>Developer &amp; Testing</span></div>
+  </div>
+</div>
+</div>
+
 <section id="how"><div class="wrap">
 <h2>How a question becomes a checked report</h2>
-<p>Four language-model agents work in a fixed order, so every run follows the same path and uses a predictable number of calls.</p>
+<p>Three language-model agents do the writing and judging in a fixed order, while Search and the EscalationChecker run as deterministic code with no model call.</p>
 <ol class="flow">
 <li><h3>Manager</h3><p>Splits your question into up to three smaller ones and picks the sources for each.</p></li>
-<li><h3>Search</h3><p>Finds passages in Wikipedia, arXiv and web search and saves them with their source.</p></li>
+<li><h3>Search</h3><p>Code-only tool that retrieves passages from Wikipedia, arXiv and web search and saves them with their source.</p></li>
 <li><h3>Synthesizer</h3><p>Writes the report using only the saved passages. Every claim cites its evidence.</p></li>
 <li><h3>Fact-Checker</h3><p>Judges each claim against the passages it cites. Weak claims go back for one revision.</p></li>
 <li><h3>Report</h3><p>You get the checked report, the flagged claims and the support score.</p></li>
 </ol>
-<p class="note">A small code-only step ends the revision loop as soon as the draft passes. It makes no model call.</p>
+<p class="note">The EscalationChecker (plain code, no model call) saves each checked draft and ends the revision loop as soon as the draft passes.</p>
 </div></section>
 
 <section id="why"><div class="wrap">
@@ -94,20 +131,20 @@ footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);f
 <section id="results"><div class="wrap">
 <h2>Results so far</h2>
 <dl class="fig">
-<div><dt>82%</dt><dd>of expected facts covered across the evaluation questions</dd></div>
-<div><dt>85%</dt><dd>fact accuracy on the core 16 questions</dd></div>
-<div><dt>100%</dt><dd>claim support, with no trick question fooling the system</dd></div>
-<div><dt>6 calls</dt><dd>and about 42 seconds for a first live question</dd></div>
+<div><dt>20 / 20</dt><dd>completed evaluation reports produced (100%)</dd></div>
+<div><dt>170 / 171</dt><dd>verifiable claims supported by cited evidence (99.4%)</dd></div>
+<div><dt>88.3%</dt><dd>citation recall across expected source documents (100% precision)</dd></div>
+<div><dt>97 calls</dt><dd>total model calls across 20 queries (~5 calls per question)</dd></div>
 </dl>
-<p class="note">Figures from the team's evaluation, November 2026. Free-tier Gemini limits cap how many questions can run per day.</p>
+<p class="note">Figures from the full 20-question evaluation on <code>gemini-3.5-flash-lite</code>, November 22, 2026 (with 260 automated offline tests passing).</p>
 </div></section>
 
 <section id="run"><div class="wrap">
 <h2>Run it yourself</h2>
 <p>You need Python 3.10 or later. The tests need no API key. Live runs need a free Google AI Studio key.</p>
-<pre><code>git clone <span id="clone-url">https://github.com/YOUR-ORG/sp-201-multi-agent-research</span>
-cd sp-201-multi-agent-research
-python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+<pre><code>git clone <span id="clone-url">https://github.com/Multi-Agent-Research/sp-201-multi-agent-research-pipeline</span>
+cd sp-201-multi-agent-research-pipeline
+python3.12 -m venv .venv &amp;&amp; source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env        # add your GOOGLE_API_KEY and a model ID
 
@@ -120,34 +157,45 @@ python web.py                               # then open http://127.0.0.1:8000</c
 <section id="docs"><div class="wrap">
 <h2>Read the code and the design</h2>
 <ul class="plain">
-<li><a data-gh="" href="https://github.com/">Source code on GitHub</a></li>
-<li><a data-gh="/blob/main/README.md" href="https://github.com/">README: architecture and setup</a></li>
-<li><a data-gh="/tree/main/docs/adr" href="https://github.com/">Design decision records</a></li>
-<li><a data-gh="/tree/main/tests" href="https://github.com/">Automated tests</a></li>
-<li><a data-gh="/pulls?q=is%3Apr" href="https://github.com/">Pull requests: our development log</a></li>
+<li><a data-gh="" href="https://github.com/Multi-Agent-Research/sp-201-multi-agent-research-pipeline">Source code on GitHub</a></li>
+<li><a href="SP-201-MultiAgentResearch-FinalReport.pdf" target="_blank" rel="noopener">Final Project Report (PDF)</a></li>
+<li><a href="https://youtu.be/okm9b-BprhM" target="_blank" rel="noopener">Final Presentation &amp; Demo Video (YouTube)</a></li>
+<li><a data-gh="/blob/main/README.md" href="https://github.com/Multi-Agent-Research/sp-201-multi-agent-research-pipeline/blob/main/README.md">README: architecture and setup</a></li>
+<li><a data-gh="/tree/main/tests" href="https://github.com/Multi-Agent-Research/sp-201-multi-agent-research-pipeline/tree/main/tests">Automated tests (260 passing)</a></li>
+<li><a data-gh="/pulls?q=is%3Apr" href="https://github.com/Multi-Agent-Research/sp-201-multi-agent-research-pipeline/pulls?q=is%3Apr">Pull requests: our development log</a></li>
 </ul>
 </div></section>
 
 <section id="team"><div class="wrap">
 <h2>The team</h2>
 <div class="grid">
-<div><h3>Jackson Hainey</h3><p>Team leader, developer. Manager and Fact-Checker.</p></div>
-<div><h3>Raul Rodriguez</h3><p>Developer. Search and the revision-loop control step.</p></div>
-<div><h3>Samit Patel</h3><p>Developer. Data contracts, Synthesizer, evidence store and web interface.</p></div>
-<div><h3>Vansh Patel</h3><p>Developer, testing and documentation. Command-line interface.</p></div>
+  <div class="team-card">
+    <img class="avatar" src="assets/jackson.jpg" alt="Jackson Hainey" onerror="this.outerHTML='<div class=\'avatar\' aria-hidden=\'true\'>JH</div>'">
+    <div><h3>Jackson Hainey</h3><p>Team leader, developer. Manager and Fact-Checker.</p></div>
+  </div>
+  <div class="team-card">
+    <img class="avatar" src="assets/raul.jpg" alt="Raul Rodriguez" onerror="this.outerHTML='<div class=\'avatar\' aria-hidden=\'true\'>RR</div>'">
+    <div><h3>Raul Rodriguez</h3><p>Developer. Search (with Vansh).</p></div>
+  </div>
+  <div class="team-card">
+    <img class="avatar" src="assets/samit.jpg" alt="Samit Patel" onerror="this.outerHTML='<div class=\'avatar\' aria-hidden=\'true\'>SP</div>'">
+    <div><h3>Samit Patel</h3><p>Developer. Evidence store and data contract (<code>evidence_store.py</code>, <code>schemas.py</code>), Synthesizer, and web interface (<code>web.py</code>).</p></div>
+  </div>
+  <div class="team-card">
+    <img class="avatar" src="assets/vansh.jpg" alt="Vansh Patel" onerror="this.outerHTML='<div class=\'avatar\' aria-hidden=\'true\'>VP</div>'">
+    <div><h3>Vansh Patel</h3><p>Developer, testing and documentation. EscalationChecker and pipeline assembly (<code>pipeline.py</code>), Search (with Raul), rate limiter, CLI (<code>python -m sp201</code>), web interface progress view and colors, and evaluation set and harness.</p></div>
+  </div>
 </div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-<p>SP-201 Multi-Agent Research &amp; Fact-Checking Pipeline. CS 4850 Senior Project, Fall 2026. <a data-gh="" href="https://github.com/">Code on GitHub</a>.</p>
+<p>SP-201 Multi-Agent Research &amp; Fact-Checking Pipeline. CS 4850 Senior Project, Fall 2026. <a data-gh="" href="https://github.com/Multi-Agent-Research/sp-201-multi-agent-research-pipeline">Code on GitHub</a>.</p>
 </div></footer>
 
 <script>
-/* Links go to the GitHub repository. On GitHub Pages the address is worked out from this page's own URL.
-   Anywhere else, change REPO below to your repository address. */
 (function () {
-  var REPO = "https://github.com/YOUR-ORG/sp-201-multi-agent-research";
+  var REPO = "https://github.com/Multi-Agent-Research/sp-201-multi-agent-research-pipeline";
   var host = location.hostname.match(/^([^.]+)\.github\.io$/);
   var name = location.pathname.split("/")[1];
   if (host && name) { REPO = "https://github.com/" + host[1] + "/" + name; }
