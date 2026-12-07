@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SP-201: Multi-Agent Research &amp; Fact-Checking Pipeline</title>
+<meta name="description" content="Ask one research question and get a report where every claim is checked against its source. CS 4850 senior project, Kennesaw State University, Fall 2026.">
+<style>
+:root{--ink:#14213d;--paper:#f6f8fb;--card:#fff;--line:#cfd8e3;--muted:#4a5a73;--ok:#0f766e;--okbg:#e3f4f1;--flag:#9a4a05;--flagbg:#fdf0e0;--link:#1d4ed8;--code:#0f1b33;--codefg:#e7eefc}
+@media (prefers-color-scheme:dark){:root{--ink:#e8eefb;--paper:#0e1626;--card:#16213a;--line:#2b3a58;--muted:#a9b6cf;--ok:#5fd3c4;--okbg:#10332f;--flag:#f2b36b;--flagbg:#3a2a12;--link:#8fb0ff;--code:#0a1120;--codefg:#e7eefc}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--link)}a:focus-visible,button:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--card);padding:.5rem 1rem;z-index:9}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;line-height:1.15;margin:0}
+h1{font-size:clamp(2.1rem,5vw,3.4rem);letter-spacing:-.01em}h2{font-size:1.7rem;margin-bottom:.6rem}h3{font-size:1.15rem}
+section{padding:3.2rem 0;border-top:1px solid var(--line)}p{margin:.6rem 0;max-width:62ch}
+header.site{padding:1rem 0}header.site .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap;align-items:center}
+nav a{margin-right:1.1rem;color:var(--ink);text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{display:grid;gap:2.5rem;grid-template-columns:1.1fr .9fr;padding:3rem 1.25rem 3.5rem;align-items:center}
+.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:.4rem;font-weight:650;text-decoration:none;border:2px solid var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}.btn.ghost{color:var(--ink)}.actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.sample{background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:1.1rem;font-size:.98rem}
+.sample .q{color:var(--muted);margin:0 0 .8rem;font-size:.92rem}
+.claim{padding:.7rem .8rem;border-left:5px solid var(--ok);background:var(--okbg);margin:.6rem 0;border-radius:0 .3rem .3rem 0}
+.claim.flag{border-left-color:var(--flag);background:var(--flagbg)}
+.claim b{display:block;font-size:.85rem;margin-top:.35rem}.claim span{font-size:.85rem;color:var(--muted)}
+ol.flow{list-style:none;counter-reset:s;padding:0;margin:1.4rem 0;display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr))}
+ol.flow li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:.9rem}
+ol.flow li:before{content:counter(s);display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--ink);color:var(--paper);font-weight:700;font-size:.9rem;margin-bottom:.4rem}
+ol.flow p{font-size:.95rem;margin:.3rem 0 0}.note{color:var(--muted);font-size:.95rem}
+.grid{display:grid;gap:1.1rem 2rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.grid p{margin:.25rem 0}
+dl.fig{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem;margin:1.2rem 0}
+dl.fig div{border-top:3px solid var(--ok);padding-top:.5rem}dl.fig dt{font:700 2rem/1.1 Georgia,serif}dl.fig dd{margin:.2rem 0 0;color:var(--muted);font-size:.95rem}
+pre{background:var(--code);color:var(--codefg);padding:1rem;border-radius:.5rem;overflow:auto;font:.92rem/1.55 ui-monospace,Menlo,Consolas,monospace}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+ul.plain{padding-left:1.1rem}ul.plain li{margin:.35rem 0}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<strong>SP-201</strong>
+<nav aria-label="Main"><a href="#how">How it works</a><a href="#results">Results</a><a href="#run">Run it</a><a href="#team">Team</a><a data-gh="" href="https://github.com/">GitHub</a></nav>
+</div></header>
+
+<main id="main">
+<div class="wrap hero">
+<div>
+<h1>Research answers you can check, sentence by sentence</h1>
+<p>Ask one complex question. A team of AI agents searches Wikipedia, arXiv and the web, writes a report, and then checks every claim against the source it cites before you see it.</p>
+<div class="actions">
+<a class="btn primary" data-gh="" href="https://github.com/">View the code on GitHub</a>
+<a class="btn ghost" href="#run">Run it yourself</a>
+</div>
+<p class="note">CS 4850 Senior Project, Section 01, Fall 2026, Kennesaw State University. Advisor: Professor Sharon Perry.</p>
+</div>
+<aside class="sample" aria-label="Example of a checked report">
+<p class="q">Question: How did AlphaZero differ from AlphaGo?</p>
+<div class="claim">(1) A claim the sources back up appears as written, with its source beside it.<b>Supported</b><span>Source: [1] Wikipedia</span></div>
+<div class="claim flag">(2) A claim the source only partly backs up is flagged, with a version the source does support.<b>Flagged: partially supported</b><span>Source: [2] arXiv</span></div>
+<p class="note">The page shows a score for the whole report: supported claims out of the claims that could be checked.</p>
+</aside>
+</div>
+
+<section id="how"><div class="wrap">
+<h2>How a question becomes a checked report</h2>
+<p>Four language-model agents work in a fixed order, so every run follows the same path and uses a predictable number of calls.</p>
+<ol class="flow">
+<li><h3>Manager</h3><p>Splits your question into up to three smaller ones and picks the sources for each.</p></li>
+<li><h3>Search</h3><p>Finds passages in Wikipedia, arXiv and web search and saves them with their source.</p></li>
+<li><h3>Synthesizer</h3><p>Writes the report using only the saved passages. Every claim cites its evidence.</p></li>
+<li><h3>Fact-Checker</h3><p>Judges each claim against the passages it cites. Weak claims go back for one revision.</p></li>
+<li><h3>Report</h3><p>You get the checked report, the flagged claims and the support score.</p></li>
+</ol>
+<p class="note">A small code-only step ends the revision loop as soon as the draft passes. It makes no model call.</p>
+</div></section>
+
+<section id="why"><div class="wrap">
+<h2>Why you can trust what it shows</h2>
+<div class="grid">
+<div><h3>Every claim has a source</h3><p>Evidence is stored once in a database and cited by ID, so any sentence can be traced back to the page it came from.</p></div>
+<div><h3>Nothing unchecked reaches you</h3><p>The loop always ends on a check. If a revision still fails, the report is shown with the failing claims marked, not hidden.</p></div>
+<div><h3>Web text is treated as data</h3><p>Retrieved text goes in the user message, wrapped in markers, and is never read as instructions. This lowers the risk of prompt injection. It does not remove it.</p></div>
+<div><h3>Built for a free quota</h3><p>One revision at most, requests are paced, and rate-limit errors are retried with backoff and explained in plain words.</p></div>
+</div>
+</div></section>
+
+<section id="results"><div class="wrap">
+<h2>Results so far</h2>
+<dl class="fig">
+<div><dt>82%</dt><dd>of expected facts covered across the evaluation questions</dd></div>
+<div><dt>85%</dt><dd>fact accuracy on the core 16 questions</dd></div>
+<div><dt>100%</dt><dd>claim support, with no trick question fooling the system</dd></div>
+<div><dt>6 calls</dt><dd>and about 42 seconds for a first live question</dd></div>
+</dl>
+<p class="note">Figures from the team's evaluation, November 2026. Free-tier Gemini limits cap how many questions can run per day.</p>
+</div></section>
+
+<section id="run"><div class="wrap">
+<h2>Run it yourself</h2>
+<p>You need Python 3.10 or later. The tests need no API key. Live runs need a free Google AI Studio key.</p>
+<pre><code>git clone <span id="clone-url">https://github.com/YOUR-ORG/sp-201-multi-agent-research</span>
+cd sp-201-multi-agent-research
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env        # add your GOOGLE_API_KEY and a model ID
+
+python -m pytest tests                      # offline, no key
+python -m sp201 "How did AlphaZero differ from AlphaGo?"
+python web.py                               # then open http://127.0.0.1:8000</code></pre>
+<p>Built with Google Agent Development Kit, Gemini, Python, Pydantic and SQLite.</p>
+</div></section>
+
+<section id="docs"><div class="wrap">
+<h2>Read the code and the design</h2>
+<ul class="plain">
+<li><a data-gh="" href="https://github.com/">Source code on GitHub</a></li>
+<li><a data-gh="/blob/main/README.md" href="https://github.com/">README: architecture and setup</a></li>
+<li><a data-gh="/tree/main/docs/adr" href="https://github.com/">Design decision records</a></li>
+<li><a data-gh="/tree/main/tests" href="https://github.com/">Automated tests</a></li>
+<li><a data-gh="/pulls?q=is%3Apr" href="https://github.com/">Pull requests: our development log</a></li>
+</ul>
+</div></section>
+
+<section id="team"><div class="wrap">
+<h2>The team</h2>
+<div class="grid">
+<div><h3>Jackson Hainey</h3><p>Team leader, developer. Manager and Fact-Checker.</p></div>
+<div><h3>Raul Rodriguez</h3><p>Developer. Search and the revision-loop control step.</p></div>
+<div><h3>Samit Patel</h3><p>Developer. Data contracts, Synthesizer, evidence store and web interface.</p></div>
+<div><h3>Vansh Patel</h3><p>Developer, testing and documentation. Command-line interface.</p></div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p>SP-201 Multi-Agent Research &amp; Fact-Checking Pipeline. CS 4850 Senior Project, Fall 2026. <a data-gh="" href="https://github.com/">Code on GitHub</a>.</p>
+</div></footer>
+
+<script>
+/* Links go to the GitHub repository. On GitHub Pages the address is worked out from this page's own URL.
+   Anywhere else, change REPO below to your repository address. */
+(function () {
+  var REPO = "https://github.com/YOUR-ORG/sp-201-multi-agent-research";
+  var host = location.hostname.match(/^([^.]+)\.github\.io$/);
+  var name = location.pathname.split("/")[1];
+  if (host && name) { REPO = "https://github.com/" + host[1] + "/" + name; }
+  document.querySelectorAll("a[data-gh]").forEach(function (a) { a.href = REPO + a.getAttribute("data-gh"); });
+  var c = document.getElementById("clone-url"); if (c) { c.textContent = REPO; }
+})();
+</script>
+</body>
+</html>
